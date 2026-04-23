@@ -7,6 +7,8 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        return services.AddScoped<PortfolioService>();
+        services.AddScoped<PortfolioService>();
+        services.AddScoped<EmployeeService>();
+        return services;
     }
 }

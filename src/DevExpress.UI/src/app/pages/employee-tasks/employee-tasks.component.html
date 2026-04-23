@@ -1,0 +1,112 @@
+<section class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="h4 mb-1">Add Tasks by Employee</h2>
+        <p class="text-muted mb-0">Create one or more tasks for selected employee.</p>
+      </div>
+      <a class="btn btn-outline-secondary" routerLink="/employees">Back to Employee List</a>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="successMessage" class="alert alert-success" role="alert">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="isLoading" class="text-muted py-3">Loading employee...</div>
+
+    <div *ngIf="!isLoading && employee" class="mb-4">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Employee Id</label>
+          <input type="text" class="form-control" [value]="employee.employeeId" readonly />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" [value]="employee.name" readonly />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">DOB</label>
+          <input type="text" class="form-control" [value]="employee.dob | date: 'yyyy-MM-dd'" readonly />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Address</label>
+          <textarea class="form-control" rows="2" [value]="employee.address" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="submitTasks()" *ngIf="!isLoading && employee">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" style="width: 22%;">Task Name</th>
+              <th scope="col" style="width: 48%;">Description</th>
+              <th scope="col" style="width: 20%;">Due Date</th>
+              <th scope="col" style="width: 10%;" class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="tasks">
+            <tr *ngFor="let taskGroup of tasks.controls; let index = index" [formGroupName]="index">
+              <td>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="name"
+                  maxlength="50"
+                  [class.is-invalid]="hasTaskFieldError(index, 'name')" />
+                <div class="invalid-feedback" *ngIf="hasTaskFieldError(index, 'name')">
+                  Name must be between 3 and 50 characters.
+                </div>
+              </td>
+              <td>
+                <textarea
+                  rows="2"
+                  class="form-control"
+                  formControlName="description"
+                  maxlength="150"
+                  [class.is-invalid]="hasTaskFieldError(index, 'description')"></textarea>
+                <div class="invalid-feedback" *ngIf="hasTaskFieldError(index, 'description')">
+                  Description must be 150 characters or fewer.
+                </div>
+              </td>
+              <td>
+                <input
+                  type="date"
+                  class="form-control"
+                  formControlName="dueDate"
+                  [min]="getMinDueDate()"
+                  [class.is-invalid]="hasTaskFieldError(index, 'dueDate')" />
+                <div class="invalid-feedback" *ngIf="hasTaskFieldError(index, 'dueDate')">
+                  Due date must be after 2021-10-01.
+                </div>
+              </td>
+              <td class="text-center">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="removeTaskRow(index)"
+                  [disabled]="tasks.length === 1">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3">
+        <button type="button" class="btn btn-outline-primary" (click)="addTaskRow()">
+          Add Row
+        </button>
+
+        <button type="submit" class="btn btn-success px-4" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Save Tasks' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
