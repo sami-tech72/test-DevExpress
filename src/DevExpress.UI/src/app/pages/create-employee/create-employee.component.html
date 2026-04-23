@@ -1,0 +1,65 @@
+<section class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <h2 class="h4 mb-3">Create Employee</h2>
+    <p class="text-muted mb-4">Enter employee details and save to database.</p>
+
+    <div *ngIf="successMessage" class="alert alert-success" role="alert">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Name</label>
+          <input
+            id="name"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="hasError('name')"
+            maxlength="30"
+            formControlName="name" />
+          <div class="invalid-feedback" *ngIf="hasError('name')">
+            Name is required and must be between 3 and 30 characters.
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="dob" class="form-label">Date of Birth</label>
+          <input
+            id="dob"
+            type="date"
+            class="form-control"
+            [class.is-invalid]="hasError('dob')"
+            [max]="getMaxDob()"
+            formControlName="dob" />
+          <div class="invalid-feedback" *ngIf="hasError('dob')">
+            DOB is required and must be before 2000-01-01.
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label for="address" class="form-label">Address</label>
+          <textarea
+            id="address"
+            rows="3"
+            class="form-control"
+            [class.is-invalid]="hasError('address')"
+            maxlength="150"
+            formControlName="address"></textarea>
+          <div class="invalid-feedback" *ngIf="hasError('address')">
+            Address is required and must be 150 characters or fewer.
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary px-4" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : 'Save Employee' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

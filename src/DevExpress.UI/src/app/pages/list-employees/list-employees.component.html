@@ -1,0 +1,51 @@
+<section class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="h4 mb-1">Employee List</h2>
+        <p class="text-muted mb-0">All employees saved in database.</p>
+      </div>
+      <button type="button" class="btn btn-outline-primary" (click)="refresh()" [disabled]="isLoading">
+        Refresh
+      </button>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="isLoading" class="text-muted py-3">Loading employees...</div>
+
+    <div class="table-responsive" *ngIf="!isLoading">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Employee Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">DOB</th>
+            <th scope="col">Address</th>
+            <th scope="col" class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of employees">
+            <td>{{ employee.employeeId }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.dob | date: 'yyyy-MM-dd' }}</td>
+            <td>{{ employee.address }}</td>
+            <td class="text-end">
+              <a
+                class="btn btn-sm btn-success"
+                [routerLink]="['/employees', employee.employeeId, 'tasks']">
+                Add Tasks
+              </a>
+            </td>
+          </tr>
+          <tr *ngIf="employees.length === 0">
+            <td colspan="5" class="text-center text-muted py-4">No employees found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
